@@ -1,0 +1,7 @@
+pandas
+vaderSentiment
+matplotlib
+seaborn
+fastapi
+uvicorn
+python-multipart

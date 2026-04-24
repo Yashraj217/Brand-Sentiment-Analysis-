@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Sentiment Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header>
+            <h1>Brand Sentiment <span>Analysis</span></h1>
+            <p>Real-time Insights from social media data</p>
+        </header>
+
+        <div id="loading" class="loading">Analyzing Instagram Comments. Please wait...</div>
+
+        <div id="dashboard-content" class="hidden">
+            <div class="controls-section glass">
+                <div class="control-group">
+                    <label for="brand-filter">Brand:</label>
+                    <select id="brand-filter">
+                        <option value="all">All Brands</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="date-filter">Date:</label>
+                    <select id="date-filter">
+                        <option value="all">All Dates (Cumulative)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="main-grid">
+                <aside class="sidebar glass">
+                    <h2>Brand Leaderboard</h2>
+                    <div id="leaderboard-list" class="leaderboard">
+                        <!-- Ranked brands will appear here -->
+                    </div>
+                </aside>
+
+                <div class="content-area">
+                    <div class="kpi-row">
+                        <div class="kpi-card glass">
+                            <h3>Total Comments</h3>
+                            <h2 id="total-tweets">0</h2>
+                        </div>
+                        <div class="kpi-card glass">
+                            <h3>Sentiment Score</h3>
+                            <h2 id="brand-score">0.0</h2>
+                        </div>
+                        <div class="kpi-card glass">
+                            <h3>Most Positive</h3>
+                            <h2 id="top-brand">-</h2>
+                        </div>
+                    </div>
+
+                    <div class="extremes-row">
+                        <div class="glass extreme-card fame">
+                            <div class="label">🌟 Wall of Fame</div>
+                            <p id="best-comment">"Best feedback will appear here..."</p>
+                        </div>
+                        <div class="glass extreme-card shame">
+                            <div class="label">⚠️ Wall of Shame</div>
+                            <p id="worst-comment">"Critical feedback will appear here..."</p>
+                        </div>
+                    </div>
+
+                    <div class="charts-row mt-4">
+                        <div class="chart-container glass">
+                            <h2>Overall Sentiment</h2>
+                            <canvas id="overallChart"></canvas>
+                        </div>
+                        <div class="chart-container glass large">
+                            <h2>Brand Reputation</h2>
+                            <canvas id="reputationChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="charts-row mt-4">
+                        <div class="chart-container glass full-width">
+                            <h2>Sentiment Trend Over Time</h2>
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="topics-row mt-4">
+                        <div class="topic-card glass">
+                            <h3>🔥 Positive Drivers</h3>
+                            <canvas id="positiveTopicsChart"></canvas>
+                        </div>
+                        <div class="topic-card glass">
+                            <h3>📉 Negative Drivers</h3>
+                            <canvas id="negativeTopicsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="comments-section glass mt-4">
+                        <div class="comments-header">
+                            <h2>Customer Feedback</h2>
+                            <div class="search-container">
+                                <input type="text" id="comment-search" placeholder="Search comments...">
+                                <button id="export-json" class="btn-secondary">Export JSON</button>
+                            </div>
+                        </div>
+                        <div id="comments-feed" class="comments-list">
+                            <!-- Comments will be injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
